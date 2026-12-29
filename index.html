@@ -19,15 +19,17 @@ details .pic img{height:auto;aspect-ratio:1.9}details .pic{margin:0 0 12px}.show
 #notes,#focus,.step,.note,details{min-width:0}.note a{margin-top:4px}.show #focus{justify-content:safe center}
 @media(min-width:761px){#stage{position:relative}body:not(.show) .player{grid-row:1;grid-column:1/-1;border-top:0;border-bottom:1px solid #e1e9e5;padding-block:8px}body:not(.show) #atlas{max-height:600px}body:not(.show) .map{grid-row:2}body:not(.show) #notes{grid-row:2}body:not(.show) .entry{min-height:38px}.show #focus{font-size:clamp(15px,1.32vw,24px)}}
 @media(max-width:760px){#depart{display:block;width:fit-content;margin:3px 0 0;font-size:12px;padding:1px 8px}.show #depart{display:none}.show .map{flex:0 1 min(51vw,27dvh)}.show #atlas{height:min(51vw,27dvh)}.show #focus{padding:10px 14px}.show .pic img{height:clamp(105px,25dvh,230px)}.show #focus .note{font-size:14px}.show #focus time{font-size:13px}.show #focus strong{font-size:18px}}
+#food{padding:21px 0 28px}#food h2{font-size:22px}.foodGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.foodGrid article,.other{background:white;border:1px solid #d8e2dc;border-radius:16px;padding:20px;display:flex;flex-direction:column}.foodGrid .row b{color:#0c7167}.foodGrid strong{color:#af4324;background:#fff1e8;padding:4px 11px;border-radius:12px;font-size:15px}.foodGrid h3{font-size:22px;margin:10px 0 4px}.foodGrid p,#food p,.loc{font-size:15px;color:#496368}.loc{margin-top:auto;border-top:1px solid #d8e2dc;padding-top:12px}.foodLinks{display:flex;gap:14px;flex-wrap:wrap;font-weight:700;font-size:14px;color:#087267;margin-top:10px}.foodLinks a{margin:0}.foodLinks a:after{content:none}.other{display:block;margin-top:12px}.foodHint{font-size:14px;line-height:1.6;background:#fff4e8;color:#623815;padding:6px 10px;border-radius:10px;margin-top:7px}.foodHint a,.show #focus .foodHint a{color:#97411d;font-size:14px;margin:0}.foodJump{display:inline-block;color:#0b685e;border:1px solid #94bcb2;background:#f7fffa;border-radius:12px;font-weight:700;padding:10px 14px;font-size:14px;white-space:nowrap;line-height:1.5}.show .foodJump{display:none}#tip{margin-bottom:16px}
+@media(max-width:760px){.foodGrid{grid-template-columns:1fr}.foodGrid article,.other{padding:14px}.foodGrid h3{font-size:19px}.foodJump{padding:5px 8px;font-size:13px}.title h1{flex:1}.title{flex-wrap:wrap}#food h2{font-size:19px}.foodGrid .row{gap:4px}.foodGrid .row b{font-size:14px}.foodLinks{gap:9px}.foodGrid strong{font-size:13px}.other{font-size:14px}}
 </style>
 <header id="top"><a class="brand" href="#"><svg width="42" height="42" viewBox="0 0 42 42"><path d="M4 23a17 17 0 0 1 34 0" fill="#fa674a"/><path stroke="#147372" stroke-width="3.5" fill="none" d="M2 27q5-4 10 0t10 0t10 0t9 0M6 34q4-4 9 0t10 0t10 0"/></svg>狮城漫游<span>新加坡　2027.01.21 – 26</span></a><nav><button id="toIsland">圣淘沙路线</button><a href="#island">项目介绍</a><a href="#links">官网</a></nav></header>
 <main id="days"><div id="tabs"></div>
-<div class="title"><h1 id="heading"></h1><button id="full">⛶　全屏放映</button></div>
+<div class="title"><h1 id="heading"></h1><a class="foodJump" href="#food">午晚餐 ↓</a><button id="full">⛶　全屏放映</button></div>
 <div class="pick" id="groups"></div>
 <div id="stage"><div class="map"><svg viewBox="0 0 720 480" id="atlas" role="group" aria-label="可点选站点的路线示意图"></svg><small>路线示意 · 非等比例</small></div>
 <div id="notes"></div><div id="focus"></div>
 <div class="player"><button class="run" id="play">▶ 播放路线</button><div class="progress"><div id="fill"></div></div><span id="count"></span><select id="speed" aria-label="每站播放时间"><option value="7">7 秒/站</option><option value="12" selected>12 秒/站</option><option value="20">20 秒/站</option></select><div class="ctrl"><button id="prev">‹ 上一站</button><button id="next">下一站 ›</button></div></div></div>
-<p id="tip"></p>
+<p id="tip"></p><section id="food"></section>
 <section id="island"><div class="wrap"><h2>圣淘沙的一天<small>SENTOSA　/　01.25</small></h2>
 <p class="lead">推荐和小姨先逛海洋馆，午后再去巴拉湾海滩。最晒的时段留在室内，只需提前选一个入场时段。弟弟如果决定去环球影城，就在名胜世界站分组。</p>
 <div class="route"><b>进岛路线　</b>港湾 HarbourFront → 怡丰城 VivoCity 3 楼 → 名胜世界 Resorts World → 英比奥 Imbiah → 海滩 Beach<br>入岛捷运按当日票价收费。岛内可免费搭捷运、岛内巴士和海滩接驳车，观光缆车另买票。</div><p class="lead"><b>17:00 互发位置，18:00 会合。</b> 约在名胜世界站出站层的站名牌旁，早上先拍张合照认位置。如果弟弟还在排队，就在名胜世界吃晚饭等他，晚上改走免费灯光步道。</p>
@@ -41,7 +43,7 @@ const days=[
 ['落地后','樟宜机场','先入境、取行李。星耀樟宜位于公共区，T1 可直接走过去，其他航站楼按 Jewel 标识换乘或步行。','Changi Airport'],
 ['任选','雨漩涡与森林谷','留 60–90 分钟。从低层看水雾，再到高层拍森林全景。瀑布常规开放 10:00–22:00，先查当天维护通知。','Jewel Rain Vortex'],
 ['入住','武吉士 / 滨海湾','坐机场支线到丹那美拉，换东西线往市区，武吉士站或莱佛士坊站下。三人带大箱子可直接打车到酒店。','Bugis MRT'],
-['晚餐','武吉士附近吃点热的','住武吉士可去白沙浮广场找海南鸡饭或叻沙，住鱼尾狮附近则就近用餐。','Bugis Junction']]],
+['晚餐','武吉士附近吃点热的','住武吉士可从白沙浮广场步行到 Zam Zam 吃馅饼。住鱼尾狮附近可去老巴刹。','Bugis Junction']]],
 ['滨海湾','从鱼尾狮到超级树','傍晚再进花园也来得及。想逛两座温室，就把午餐提前，至少留三小时。',[
 ['10:30','鱼尾狮公园','从莱佛士坊站沿河走到浮尔顿酒店，过桥边步道到鱼尾狮。先拍金沙全景，再沿滨海湾往滨海艺术中心走。','Merlion Park'],
 ['12:15','金沙商场午餐','怕晒可以坐地铁去海湾舫站，在金沙商场吃午餐。体力好就经螺旋桥步行过去。','The Shoppes at Marina Bay Sands'],
@@ -51,16 +53,16 @@ const days=[
 ['10:30','福康宁公园树洞','从多美歌站往地下通道树洞走，沿台阶上山。有长辈怕爬坡可改从福康宁站进公园逛桑尼拉乌他马花园。','Fort Canning Tree Tunnel'],
 ['11:30','香料园','顺坡往山南侧走，看看热带香料植物。雨大就缩短山路，从附近商场休息后再出发。','Fort Canning Spice Garden'],
 ['12:30','旧禧街警察局','在对面人行道拍彩色窗户，外观留 15 分钟即可。拍完沿河走向克拉码头。','Old Hill Street Police Station'],
-['13:00','克拉码头','13:00 在河边吃午餐，稍作休息。15:00 可坐游船或沿河拍彩色店屋，16:30 从克拉码头站回酒店。','Clarke Quay']]],
+['13:00','克拉码头','13:00 在新桥路吃肉骨茶。15:00 可坐游船或拍彩色店屋，下午沿河休息，18:00 到河畔坊吃晚饭。','Clarke Quay']]],
 ['NTU 校园','南洋理工大学一日','这是自主访校安排。周日餐厅和楼宇可能关闭，出发前看校方访客公告，带水和简餐。',[
-['11:00','文礼换乘','武吉士或莱佛士坊搭东西线往西至文礼，巴士转换站换 179 路。门到校园预留约 90 分钟。','Boon Lay Bus Interchange'],
-['11:40','南洋理工大学 · 小笼包楼','先去南部教学区，从公共步道看 The Hive 的弧形塔楼。只逛开放区域。12:20 找营业的食堂吃午饭，周日建议自备简餐。','The Hive NTU'],
+['11:00','文礼换乘','武吉士或莱佛士坊搭东西线往西至文礼，先在裕廊坊吃鱼丸面，12:00 到巴士转换站换 179 路。','Boon Lay Bus Interchange'],
+['12:40','南洋理工大学 · 小笼包楼','先去南部教学区，从公共步道看 The Hive 的弧形塔楼。只逛开放区域。参观约 40 分钟，再走去云南园。','The Hive NTU'],
 ['13:30','云南园','沿花园步道看水景和南洋建筑，闷热时就地休息。从牌坊走到水边，留约一小时。','Yunnan Garden NTU'],
 ['15:00','艺术设计与媒体学院','有余力再去看草坡屋顶外观。16:00 开始返程，按实时导航乘 179 或 199 到文礼，在裕廊坊吃饭。','NTU School of Art Design and Media']]],
 ['圣淘沙','分头玩，晚饭见','周一进岛。弟弟可以单独玩环球影城，你和小姨从下面三条路线里挑一条。',[
 ['10:40','港湾站集合','从武吉士乘滨海市区线到牛车水换东北线，或从莱佛士坊坐到欧南园换东北线，到港湾后上怡丰城三楼。','VivoCity Sentosa Express'],
 ['11:00','名胜世界站分组','先在站名牌旁拍照认会合点，分组前买点心垫肚子。海洋馆组约 14:45 吃午饭，乐园组在园内吃。','Resorts World Station Sentosa'],
-['18:00','名胜世界站会合','在名胜世界站出站层的站名牌旁集合。想看 19:40 夜秀就直接去海滩站吃晚餐，否则在名胜世界慢慢吃。','Resorts World Sentosa'],
+['18:00','名胜世界站会合','名胜世界站出站层的站名牌旁集合。如看 19:40 夜秀，直接去海滩站吃饭。不看夜秀也可留在 WEAVE 二楼。','Resorts World Sentosa'],
 ['20:30','返回怡丰城','看晚场就顺延返程，确认末班车。走累了可以在指定上车点叫车。','Beach Station Sentosa']]],
 ['返程','给机场留足时间','先按航司要求倒推到达航站楼的时间，再额外留出交通和购物时间。早班机直接去机场。',[
 ['退房前','酒店整理','核对护照、充电器、行李和出发航站楼。晚班机可让酒店寄存行李，附近吃早餐。','Bugis Singapore'],
@@ -79,7 +81,7 @@ const routes=[
 ['15:00','心之音步道','从海滩站朝英比奥方向慢慢走，拍花园装置，再从英比奥站坐回名胜世界休息。','Sentosa Sensoryscape']]],
 ['高空体验','缆车＋滑车','喜欢风景选缆车，喜欢速度选滑车。怕高可以只在海边散步，等同行人结束。',[
 ['11:30','岛内缆车','在英比奥站下车，步行到 Imbiah Lookout，乘圣淘沙线到 Siloso Point。购票先核对是否含所需线路和返程。','Imbiah Lookout Cable Car Station'],
-['12:30','西乐索海滩','沿西乐索海岸吃午饭，搭接驳车回海滩站。午后太热就多休息一会儿。','Siloso Beach'],
+['12:30','西乐索海滩','沿西乐索海岸散步，搭接驳车回海滩站吃午饭。午后太热就多休息一会儿。','Siloso Beach'],
 ['15:00','斜坡滑车','从海滩站一侧入口出发，搭吊椅上坡，自己控制滑车下坡。留出排队时间，17:15 前回捷运站。','Skyline Luge Singapore Beach Station']]],
 ['环球影城','弟弟的乐园日','按当日开园时间调整。入园前确认身高、年龄和陪同规定，如需成人陪同就调整分组。',[
 ['11:15','环球影城入口','名胜世界站下车，步行到地球仪。提前备好门票和园区地图，标出最想玩的三个项目。','Universal Studios Singapore'],
@@ -203,6 +205,52 @@ el('atlas').innerHTML=bg+'<g fill="none" stroke-linecap="round">'+lines+dash+'</
 if(!s&&animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el('atlas').querySelectorAll('.pin').forEach((p,i)=>p.animate([{opacity:0},{opacity:1}],{duration:360,delay:140*i,fill:'backwards'}))
 if(animate&&s&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el('road').animate([{strokeDashoffset:100},{strokeDashoffset:0}],{duration:1450,easing:'ease-in-out'})
 }
+const jewel='https://www.jewelchangiairport.com/en/dine/'
+const nightMarket=['19:00','老巴刹 · 沙爹街','鸡肉、牛肉沙爹配烤米糕','12–22','18 Raffles Quay · Boon Tat Street 一侧','Lau Pa Sat Satay Street','点一份混合串分着吃，加黄瓜、洋葱和花生酱。再去场内买甘蔗汁。','https://www.laupasat.sg/sataystreet/']
+const beachFood=['18:30','Good Old Days','新加坡叻沙或印度香饭','12–20','圣淘沙海滩站 Beach Station 出站口旁','Good Old Days Singapore Flavours Sentosa','18:00 会合后一起坐捷运去海滩站。看 19:40 的时光之翼，建议 19:10 前吃完。','https://www.sentosa.com.sg/en/things-to-do/dining/good-old-days/']
+const weave=['14:45','Asian Food Hall','炸鸡椰浆饭配参巴辣酱','13–23','26 Sentosa Gateway · WEAVE 2 楼 #02-201 至 203、210 至 212','Asian Food Hall WEAVE Resorts World Sentosa','从海洋馆出来走去 WEAVE。辣酱请店家另放，吃完回名胜世界站，15:35 左右搭捷运。','https://www.rwsentosa.com/en-sg/shops-and-services/weave/asian-food-hall']
+const ussMeal=['13:00','Discovery Food Court','海鲜叻沙或豉油鸡饭','20–30','环球影城内 · The Lost World 失落的世界','Discovery Food Court Universal Studios','弟弟留在园内吃，不用出闸。看当天园区地图确认餐厅开放，下午再去小黄人乐园。','https://www.rwsentosa.com/en/play/universal-studios-singapore']
+const mealPlans=[
+[
+['抵达后','天天海南鸡饭','白切鸡、香米饭配蒜蓉辣椒','13–21','星耀樟宜 · B2 #243/244','Tian Tian Hainanese Chicken Rice Jewel Changi Airport','取行李后如果正好赶上午餐，先吃鸡饭再去看瀑布。晚班机落地可直接跳过。',jewel+'tian-tian-hainanese-chicken-rice.html'],
+['19:00','Singapore Zam Zam','羊肉馅饼 Murtabak 配拉茶','9–16','697–699 North Bridge Road · 苏丹回教堂对面','Singapore Zam Zam Restaurant 697 North Bridge Road','住武吉士可步行过去。三人先分一份羊肉馅饼和一份鸡肉香饭，不够再加。','https://zamzam.sg/menu2']
+],
+[
+['12:15','金沙 Rasapura Masters','蝶豆花椰浆饭配煎蕊','14–23','滨海湾金沙购物商城 · #B2-50','Rasapura Masters Marina Bay Sands','过螺旋桥进金沙商场，到地下二层找美食广场。椰浆饭配参巴酱，饭后分一碗椰糖刨冰。','https://www.marinabaysands.com/restaurants/rasapura-masters.html'],
+['17:45','Jurassic Nest · 了凡','豉油鸡面或豉油鸡饭','10–18','滨海湾花园 · Supertree Grove 擎天树丛','Jurassic Nest Food Hall Gardens by the Bay','逛完温室往超级树走，在美食广场找 Hawker Chan。吃完可散步，19:15 就近找位置看灯光秀。','https://www.gardensbythebay.com.sg/en/things-to-do/dine-and-shop/jurassic-nest.html']
+],
+[
+['13:00','松发肉骨茶 · 新桥路','白胡椒排骨汤、油条和米饭','14–23','11 New Bridge Road · #01-01','Song Fa Bak Kut Teh 11 New Bridge Road','拍完彩窗警察局，过禧街一侧的桥去新桥路。三人可加一份卤豆腐和咸菜，饭后沿河散步。','https://guide.michelin.com/us/en/singapore-region/singapore/restaurant/song-fa-bak-kut-teh-new-bridge-road'],
+['18:00','珍宝海鲜 · 河畔坊','辣椒螃蟹配炸馒头','65–95','Riverside Point · 30 Merchant Road #01-01/02','JUMBO Seafood Riverside Point 30 Merchant Road','克拉码头游船后沿河走到店里。按三人分一只约 1 公斤的蟹、馒头和青菜估算。周六建议订位，点菜前确认蟹重、时价和税费。','https://www.jumboseafood.com.sg/en/riverside-point']
+],
+[
+['11:15','EAT. · 裕廊坊','潮州鱼丸干面配清汤','6–11','文礼站旁 Jurong Point · #01-76 至 78','EAT Jurong Point Boon Lay','周日先在文礼站吃早午餐。喜欢酸辣可以加醋和辣椒，吃完约 12:00 到巴士转换站搭 179 路。','https://jurongpoint.com/shop/eat'],
+['17:30','Malaysia Boleh! · 裕廊坊','槟城虾面配煎蕊','8–15','文礼站旁 Jurong Point · #03-28','Malaysia Boleh Jurong Point','从校园坐巴士回文礼站，上商场三楼。这里的福建面是槟城风味的虾汤面，想吃米饭可以换炸鸡翼椰浆饭。','https://jurongpoint.com/shop/malaysia-boleh']
+],
+[weave,beachFood],
+[
+['午间备选','亚坤 Ya Kun','咖椰烤吐司、半熟蛋和南洋咖啡','7–15','星耀樟宜 · #01-230','Ya Kun Kaya Toast Jewel Changi Airport','想吃得快就点咖椰吐司套餐，想吃饱可换马来卤面 Mee Rebus。仅适合尚未过出境检查、时间充裕时。',jewel+'ya-kun-kaya-toast.html'],
+['晚班机备选','松发肉骨茶 · 星耀樟宜','胡椒肉骨茶配卤味','15–25','星耀樟宜 · B2 #278 至 280','Song Fa Bak Kut Teh Jewel Changi Airport','若午后才到机场，可在去航站楼前吃一顿热饭。第三天已吃过松发的话，改去同层的天天海南鸡饭。',jewel+'song-fa-bak-kut-teh.html']
+]]
+function todaysFood(){
+ if(d!==4)return mealPlans[d]
+ const lunch=[weave,['13:45',beachFood[1],'海南鸡饭配冰饮',beachFood[3],beachFood[4],beachFood[5],'从炮台坐海滩接驳车回海滩站，吃完步行去心之音。',beachFood[7]],['13:00',beachFood[1],'印度鸡肉香饭',beachFood[3],beachFood[4],beachFood[5],'从西乐索海滩搭接驳车回海滩站，吃完避暑，15:00 去滑车入口。',beachFood[7]],ussMeal][r]
+ return [lunch,beachFood]
+}
+const posMeal=[[1,3],[1,2],[3,3],[0,3],[3,5],[2,2]]
+function foodLinks(m){
+ const q=encodeURIComponent(m[5]+' Singapore')
+ return '<div class="foodLinks">'+link('https://www.google.com/maps/search/?api=1&query='+q,'地图位置 ↗')+link('https://www.google.com/maps/dir/?api=1&destination='+q,'从当前位置导航 ↗')+link(m[7],'查看店铺 ↗')+'</div>'
+}
+function showMeals(){
+ const meals=todaysFood()
+ const alt=d===0||d===2?nightMarket:d===4?(r===3?weave:ussMeal):null
+ const extra=alt?'<details class="other"><summary>'+(d===0?'住鱼尾狮附近的晚餐':d===2?'省钱晚餐 · 克拉码头站坐到牛车水，换线至直落亚逸站':r===3?'我和小姨 · 海洋馆组午餐':'弟弟 · 环球影城园内午餐')+'　'+alt[1]+' · S$'+alt[3]+'/人</summary><p>'+alt[0]+'　'+alt[2]+'。'+alt[6]+'</p><div>'+alt[4]+'</div>'+foodLinks(alt)+'</details>':''
+ const backup=d===4?'<details class="other"><summary>不看夜秀的晚餐 · WEAVE 二楼 · S$15–25/人</summary><p>18:15　沙爹拼盘配炒粿条。会合后步行到名胜世界的 Asian Food Hall，适合中午在海滩站吃过、想换换口味的家庭。</p>'+weave[4]+foodLinks(weave)+'</details>':''
+ el('food').innerHTML='<div class="row"><h2>1 月 '+(21+d)+' 日吃什么</h2><a href="#days">回到路线 ↑</a></div><p>'+(d===4?(r===3?'弟弟的园内午餐':'我和小姨的午餐')+' · 18:00 会合后一起吃晚餐。':d===5?'按航班选一餐即可，赶时间优先去出发航站楼。':d===0?'根据落地时间选择，晚到可以直接吃晚餐。':'')+'人均为新币预算，含简餐和普通饮料，按现场菜单结算。</p><div class="foodGrid">'+meals.map((m,i)=>'<article><div class="row"><b>'+(i?'晚餐':'午餐')+'　'+m[0]+'</b><strong>S$'+m[3]+' / 人</strong></div><h3>'+m[2]+'</h3><b>'+m[1]+'</b><p>'+m[6]+'</p><div class="loc">'+m[4]+'</div>'+foodLinks(m)+'</article>').join('')+'</div>'+extra+backup
+ return meals.map((m,i)=>posMeal[d][i]===s?'<div class="foodHint">'+link(map(m[5]),(i?'晚餐':'午餐')+' · '+m[1]+'　S$'+m[3]+'/人 ↗')+'<br>'+m[2]+'</div>':'').join('')
+}
+document.querySelector('.foodJump').onclick=()=>{playing=false;schedule()}
 function render(anim=true){
 build()
 el('tabs').innerHTML=days.map((a,i)=>'<button data-day="'+i+'" class="'+(i===d?'on':'')+'"><small>1.'+(21+i)+'　周'+'四五六日一二'[i]+'</small>'+a[0]+'</button>').join('')
@@ -212,7 +260,7 @@ el('groups').innerHTML=routes.map((a,i)=>'<button data-route="'+i+'" class="'+(i
 let target='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(stops[s][3]+' Singapore')
 if(s&&!(d===0&&s>=2)&&!(d===5&&s<=1)&&!(d===4&&r===3))target+='&origin='+encodeURIComponent(stops[s-1][3]+' Singapore')
 let photo=d===4?[16,17,18+3*r,19+3*r,20+3*r,17,16][s]:dailyPhotos[d][s]
-let note='<div class="note"><b>'+modes[s]+'</b>'+stops[s][2]+pic(photo)+link(target,'Google 地图导航 ↗')+'</div>'
+let note='<div class="note"><b>'+modes[s]+'</b>'+stops[s][2]+pic(photo)+link(target,'Google 地图导航 ↗')+showMeals()+'</div>'
 el('notes').innerHTML=stops.map(([t,n],i)=>'<div class="step '+(s===i?'here':i<s?'done':'')+'"><button class="entry" data-i="'+i+'"><span class="num">'+(i+1)+'</span><time>'+t+'</time><strong>'+n+'</strong></button>'+(s===i?note:'')+'</div>').join('')
 el('focus').innerHTML='<time>第 '+(s+1)+' / '+stops.length+' 站　·　'+stops[s][0]+'</time><strong>'+stops[s][1]+'</strong>'+note
 mount(el('notes'));mount(el('focus'));el('focus').scrollTop=0;
